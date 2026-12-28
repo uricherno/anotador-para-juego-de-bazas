@@ -1,6 +1,8 @@
 // Reglas y cuentas del juego. Sin DOM, para poder probarlas solas.
 
 export const PUNTAJES = {
+  // El de la casa: 10 + pedidas al cuadrado; errar resta 10 fijo
+  cuadrado: { nombre: 'Al cuadrado', acierto: 10, porBaza: 0, cuadrado: true, castigo: 0, castigoFijo: 10, consuelo: 0 },
   clasico: { nombre: 'Clásico', acierto: 10, porBaza: 5, castigo: 5, consuelo: 0 },
   podrida: { nombre: 'Podrida', acierto: 10, porBaza: 2, castigo: 3, consuelo: 0 },
   suave: { nombre: 'Sin castigo', acierto: 10, porBaza: 1, castigo: 0, consuelo: 1 },
@@ -25,9 +27,9 @@ export function secuencia(tipo, max) {
 }
 
 export function puntos(regla, pedidas, hechas) {
-  if (pedidas === hechas) return regla.acierto + regla.porBaza * hechas;
+  if (pedidas === hechas) return regla.acierto + regla.porBaza * hechas + (regla.cuadrado ? hechas ** 2 : 0);
   // "|| 0" evita el -0 cuando no hay castigo
-  return regla.consuelo * hechas - regla.castigo * Math.abs(pedidas - hechas) || 0;
+  return regla.consuelo * hechas - (regla.castigoFijo ?? 0) - regla.castigo * Math.abs(pedidas - hechas) || 0;
 }
 
 export const suma = (xs) => xs.reduce((a, x) => a + (x ?? 0), 0);

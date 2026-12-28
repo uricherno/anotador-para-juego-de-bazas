@@ -10,12 +10,20 @@ const lista = (xs) => new Intl.ListFormat('es', { type: 'conjunction' }).format(
 
 /* ---------- Guardado ---------- */
 const CLAVE = 'bazas-v1';
-const config0 = { jugadores: ['', '', '', ''], puntaje: 'clasico', propio: { ...L.PUNTAJES.propio }, tipo: 'sube-baja', mazo: 40, max: null, obligacion: true };
+const config0 = { jugadores: ['', '', '', ''], puntaje: 'cuadrado', propio: { ...L.PUNTAJES.propio }, tipo: 'sube-baja', mazo: 40, max: null, obligacion: true };
 let estado = { config: config0, partida: null };
 try {
   const g = JSON.parse(localStorage.getItem(CLAVE));
-  if (g) estado = { config: { ...config0, ...g.config }, partida: g.partida ?? null };
+  if (g) {
+    estado = { config: { ...config0, ...g.config }, partida: g.partida ?? null, version: g.version };
+    // La primera versión venía con otro puntaje: pasar lo guardado al de la casa
+    if (!g.version && estado.config.puntaje === 'clasico') {
+      estado.config.puntaje = 'cuadrado';
+      if (estado.partida) estado.partida.regla = { ...L.PUNTAJES.cuadrado };
+    }
+  }
 } catch { /* guardado ilegible: se empieza de cero */ }
+estado.version = 2;
 const guardar = () => {
   if (edicion) return; // una corrección a medias no se guarda
   try { localStorage.setItem(CLAVE, JSON.stringify(estado)); } catch { /* modo privado */ }
@@ -40,8 +48,8 @@ const tope = () => L.maxCartas(estado.config.mazo, estado.config.jugadores.lengt
 const maximo = () => Math.min(estado.config.max ?? 10, tope());
 
 function explicar(r) {
-  const acierta = r.porBaza ? `${r.acierto} + ${r.porBaza} por baza` : `${r.acierto}`;
-  const falla = r.castigo ? `−${r.castigo} por cada baza de diferencia` : r.consuelo ? `${r.consuelo} por baza hecha` : '0';
+  const acierta = r.cuadrado ? `${r.acierto} + las que pediste al cuadrado` : r.porBaza ? `${r.acierto} + ${r.porBaza} por baza` : `${r.acierto}`;
+  const falla = r.castigoFijo ? `siempre −${r.castigoFijo}` : r.castigo ? `−${r.castigo} por cada baza de diferencia` : r.consuelo ? `${r.consuelo} por baza hecha` : '0';
   return `Si acertás: ${acierta}. Si fallás: ${falla}.`;
 }
 

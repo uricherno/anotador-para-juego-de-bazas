@@ -10,6 +10,7 @@ Anotador web para jugar a las bazas (también conocido como la podrida o la poch
 
 | Puntaje | Si acertás | Si fallás |
 | --- | --- | --- |
+| Al cuadrado (el que viene puesto) | 10 + las pedidas al cuadrado | −10 siempre |
 | Clásico | 10 + 5 por baza | −5 por cada baza de diferencia |
 | Podrida | 10 + 2 por baza | −3 por cada baza de diferencia |
 | Sin castigo | 10 + 1 por baza | 1 por baza hecha |
