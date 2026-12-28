@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Bazas, el anotador</title>
+<meta name="description" content="Anotador para jugar a las bazas (la podrida, la pocha) con amigos.">
+<meta name="theme-color" content="#dfeae1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10211a" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<link rel="preload" href="/gabarito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<svg hidden>
+  <symbol id="oro" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#f0b414"/><circle cx="12" cy="12" r="6.6" fill="none" stroke="#b5452a" stroke-width="1.6"/><circle cx="12" cy="12" r="2.6" fill="#b5452a"/></symbol>
+  <symbol id="copa" viewBox="0 0 24 24"><path d="M4 3h16c0 7-2.6 11-6.3 12v3.2H17V21H7v-2.8h3.300V15C6.600 14 4 10 4 3Z" fill="#cf3a26"/><path d="M5 6.500h14" stroke="#f0b414" stroke-width="2"/></symbol>
+  <symbol id="espada" viewBox="0 0 24 24"><path d="M12 1l2.600 4v10H9.400V5Z" fill="#2f6fc0"/><path d="M6 15h12v2.600H6z" fill="#f0b414"/><path d="M10.700 17.600h2.600V23h-2.600z" fill="#cf3a26"/></symbol>
+  <symbol id="basto" viewBox="0 0 24 24"><path d="M9.500 2.500c2-1.700 6-1 6.700 1.500.4 1.600-.4 2.700-.3 4.200l1.900.2-.5 2.400-2 .2L13.700 22h-3.500L8.800 14l-2.300-.9.6-2.300 1.500.2C8.200 8 7.600 4.200 9.500 2.500Z" fill="#2c8a4b"/></symbol>
+</svg>
+
+<main id="app"></main>
+<p id="aviso" role="status" class="oculto-visual"></p>
+
+<dialog id="ayuda" closedby="any" aria-labelledby="ayuda-t">
+  <h1 id="ayuda-t">Cómo se juega</h1>
+  <ol>
+    <li>En cada ronda se reparte una cantidad distinta de cartas y se da vuelta una: su palo es el triunfo.</li>
+    <li>Cada uno mira sus cartas y dice cuántas bazas va a ganar. Puede decir cero.</li>
+    <li>El que reparte habla último, y no puede hacer que los pedidos sumen justo la cantidad de cartas. Así, siempre falla alguien.</li>
+    <li>Se juega la ronda. Gana cada baza el triunfo más alto o, si no hay, la carta más alta del palo que salió.</li>
+    <li>Sumás si hacés exactamente las que pediste, ni una más ni una menos. Gana el que tiene más puntos al final.</li>
+  </ol>
+  <form method="dialog"><button class="principal" autofocus>Entendido</button></form>
+</dialog>
+
+<dialog id="menu" closedby="any" aria-labelledby="menu-t">
+  <h1 id="menu-t">Partida</h1>
+  <form method="dialog" class="apilado">
+    <button value="ayuda">Cómo se juega</button>
+    <button value="terminar" id="menu-terminar">Terminar ahora y ver quién ganó</button>
+    <button value="borrar" class="peligro">Borrar y empezar otra</button>
+    <button value="" class="principal" autofocus>Seguir jugando</button>
+  </form>
+</dialog>
+
+<dialog id="confirmar" aria-labelledby="confirmar-t">
+  <h1 id="confirmar-t"></h1>
+  <p id="confirmar-p"></p>
+  <form method="dialog" class="apilado">
+    <button value="" class="principal" autofocus>No, volver</button>
+    <button value="si" class="peligro" id="confirmar-si"></button>
+  </form>
+</dialog>
+</body>
+</html>
